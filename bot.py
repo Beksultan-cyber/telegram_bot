@@ -1,16 +1,13 @@
 import asyncio
-import os
+import logging
+import sys
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.filters import CommandStart
 from aiogram.types import Message
-from dotenv import load_dotenv
+from config import TOKEN, PROXY 
 
-load_dotenv()
-
-TOKEN = os.getenv("BOT_TOKEN")
-PROXY = os.getenv("PROXY") 
-
+logging.basicConfig(level=logging.INFO,stream=sys.stdout)
 session = AiohttpSession(proxy=PROXY) if PROXY else None
 bot = Bot(token=TOKEN, session=session)
 dp = Dispatcher()
